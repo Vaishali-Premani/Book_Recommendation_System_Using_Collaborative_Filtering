@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Book Recommender</title>
+    <link rel="stylesheet" href={{ url_for('static', filename='css/styles.css') }}/>
+  </head>
+  <body class="dark-bg">
+    <nav class="navbar">
+      <div class="nav-title">Book Recommendation</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href='/recommender'>Recommend</a></li>
+      </ul>
+    </nav>
+    <div class="container"> 
+      <p class="subtitle">What are you looking for today</p>
+      <form class="search-section" action="/recommend_books" method="post">
+        <input type="text" class="search-input" name="user_input" placeholder="Type a book name..."/>
+        <button type="submit" class="recommend-btn">Recommend</button>
+      </form>
+
+      {% if data %}
+        <div class="recommend-row">
+          {% for i in data %}
+            <div class="book-card">
+              <img src="{{i[2]}}" alt="Book Cover" class="book-image"/>
+              <div class="book-title">{{i[0]}}</div>
+              <div class="book-author">{{i[1]}}</div>
+            </div>
+          {% endfor %}
+          </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
+ 

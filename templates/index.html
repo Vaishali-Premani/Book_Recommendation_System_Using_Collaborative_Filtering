@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Top 50 Books | Book Recommender</title>
+        <link rel="stylesheet" href={{ url_for('static', filename='css/styles.css') }}>
+    </head>
+    <body class="dark-bg">
+        <nav class="navbar">
+            <div class="nav-title">Book Recommendation</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href='/recommender'>Recommend</a></li>
+            </ul>
+        </nav>
+        <div class="container">
+            <h1 class="title">Top 50 Books</h1>
+            <p class="subtitle">
+                Discover popular books recommended for you
+            </p>
+            
+            
+            <div class="books-grid">
+
+                {% for i in range(book_name|length) %}
+
+                <div class="book-card">
+                    <img src="{{ image[i] }}" alt="Book Cover" class="book-image"/>
+                    <div class="book-title">{{ book_name[i] }}</div>
+                    <div class="book-author">{{ author[i] }}</div>
+                    <div class="book-rating">Votes - {{ votes[i] }}</div>
+                    <div class="book-rating">⭐ {{ rating[i] }}</div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </body>
+</html>
